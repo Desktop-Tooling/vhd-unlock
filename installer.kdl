@@ -1,0 +1,31 @@
+installer {
+    name "VHD Unlock"
+    version "0.1.0"
+    id "DesktopTooling.VhdUnlock"
+    publisher "Desktop-Tooling"
+    description "Attach, unlock (BitLocker stdin or Bitwarden secret-pipe), and cleanly lock/eject VHD and VHDX containers"
+    plugin "nsis"
+    app-kind "gui"
+    exe "vhd-unlock-gui.exe"
+    path-mode "shim"
+    shim-scope "user"
+    extras {
+        installDir "$LOCALAPPDATA\\Programs\\VhdUnlock"
+        outFile "VhdUnlock-0.1.0-windows-x64-setup.exe"
+        startMenuName "VHD Unlock"
+        startMenuComment "Unlock and manage BitLocker-encrypted VHD/VHDX containers"
+        productCode "{92C14B8F-55E1-4B83-A102-8C2F5D71A002}"
+        requestExecutionLevel "user"
+        upgradeCode "{A7F31E40-23B8-4E19-9D71-41F8B56C1002}"
+    }
+    files {
+        file "vhd-unlock-gui.exe"
+        file "vhd-unlock.exe"
+        file "vello_bridge.dll"
+        file "LICENSE"
+        file "README.md"
+    }
+    shims {
+        shim "vhd-unlock" target="vhd-unlock.exe"
+    }
+}

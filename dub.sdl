@@ -1,0 +1,48 @@
+name "vhd-unlock"
+description "Native D + Dew/DUI + tgc utility for mounting, unlocking (BitLocker/Bitwarden secret-pipe), and cleanly locking/ejecting VHD and VHDX containers"
+authors "Desktop-Tooling"
+copyright "Copyright (c) 2026, Desktop-Tooling"
+license "MIT"
+version "0.1.0"
+
+stringImportPaths "."
+sourcePaths "source"
+importPaths "source"
+
+dependency "dui" repository="git+https://github.com/dlang-supplemental/dui.git" version="04ac1b0665d97a9ce480c16ed99a200f30e07714"
+dependency "dew" version="~>0.1.23"
+dependency "tgc" version="~>0.2.0"
+dependency "prohelp" version="~>0.8.0"
+dependency "app-essentials" repository="git+https://github.com/dev-centr/app-essentials.git" version="ea359818b357652d000018c0b19161c1534e892d"
+
+libs "virtdisk" "ole32" "oleaut32" "uuid" "advapi32" "user32" "shell32" "kernel32" "winhttp" "comdlg32" platform="windows"
+
+configuration "application" {
+	targetType "executable"
+	targetPath "bin"
+	targetName "vhd-unlock"
+	mainSourceFile "source/app.d"
+	versions "Tgc_default" "DewHeadless"
+}
+
+configuration "windowed" {
+	targetType "executable"
+	targetPath "bin"
+	targetName "vhd-unlock-gui"
+	mainSourceFile "source/app.d"
+	versions "Tgc_default" "VuWindowed"
+	subConfiguration "dew" "gpu"
+	dependency "glfw-d" version="~>1.1.2"
+	dependency "vello-d" version="~>0.1.8"
+	lflags "/SUBSYSTEM:WINDOWS" "/ENTRY:wmainCRTStartup" "/LIBPATH:$VELLO_BRIDGE_DIR" platform="windows"
+	libs "vello_bridge" "virtdisk" "advapi32" "userenv" "ws2_32" "bcrypt" "ntdll" "kernel32" "shell32" "ole32" "oleaut32" "uuid" "comdlg32" "user32" "winhttp" platform="windows"
+	lflags "-L$VELLO_BRIDGE_DIR" platform="posix"
+	libs "vello_bridge" "pthread" "dl" "m" platform="posix"
+}
+
+configuration "unittest" {
+	targetType "executable"
+	targetPath "bin"
+	mainSourceFile "source/app.d"
+	versions "Tgc_default" "DewHeadless" "VuTest"
+}

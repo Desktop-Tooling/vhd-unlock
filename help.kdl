@@ -1,0 +1,63 @@
+command "vhd-unlock" {
+    title "VHD Unlock"
+    summary "Attach, unlock (BitLocker via stdin or Bitwarden secret-pipe), open, and cleanly lock/eject VHD and VHDX containers."
+    description "Replaces Windows' clunky password-protected VHD experience with a fast native D + Dew/DUI + tgc desktop utility and CLI. Never passes passwords or recovery keys on process command lines."
+    homepage "https://github.com/Desktop-Tooling/vhd-unlock"
+    issues "https://github.com/Desktop-Tooling/vhd-unlock/issues"
+    topic "start" {
+        summary "Common commands to run first"
+        inline #true
+        content "vhd-unlock [command] [options]"
+        example "Launch the desktop VHD Unlock GUI" "vhd-unlock"
+        example "Inspect VHD/VHDX status without mounting" "vhd-unlock status \"A:\\Virtual Devices\\Private.vhdx\" --json"
+        example "List saved non-secret VHD profiles" "vhd-unlock profiles --json"
+        example "Mount and unlock via Bitwarden secret-pipe (requires elevation)" "vhd-unlock mount \"A:\\Virtual Devices\\Private.vhdx\" --bw-id <item-id>"
+        example "Lock and eject a mounted VHD/VHDX" "vhd-unlock eject \"A:\\Virtual Devices\\Private.vhdx\""
+    }
+    topic "commands" {
+        summary "Subcommands"
+        inline #true
+        topic "gui" {
+            summary "Launch the desktop VHD Unlock GUI (default when no subcommand is given)"
+            content "vhd-unlock [gui]"
+        }
+        topic "status" {
+            summary "Probe VHD/VHDX existence, size, attachment state, and BitLocker status"
+            content "vhd-unlock status <path> [--json]"
+            dominance "high" {
+                option "--json" "Emit JSON output"
+            }
+        }
+        topic "profiles" {
+            summary "List saved non-secret VHD profiles"
+            content "vhd-unlock profiles [--json]"
+            dominance "high" {
+                option "--json" "Emit JSON output"
+            }
+        }
+        topic "mount" {
+            summary "Attach and unlock a BitLocker-encrypted VHD/VHDX (stdin or Bitwarden secret-pipe only)"
+            content "vhd-unlock mount <path> [--bw-id <id> | --password-stdin | --recovery-stdin]"
+            dominance "high" {
+                option "--bw-id" "Bitwarden item ID to fetch password via secret-pipe"
+                option "--password-stdin" "Read BitLocker password from stdin (never argv)"
+                option "--recovery-stdin" "Read BitLocker recovery key from stdin (never argv)"
+            }
+        }
+        topic "eject" {
+            summary "Lock BitLocker volume (if mounted) and detach the VHD/VHDX"
+            content "vhd-unlock eject <path> [--drive <X:>]"
+            dominance "high" {
+                option "--drive" "Mounted drive letter hint (e.g. X:)"
+            }
+        }
+        topic "smoke" {
+            summary "Run a headless DUI light+dark layout smoke check"
+            content "vhd-unlock smoke"
+        }
+        topic "version" {
+            summary "Print version information"
+            content "vhd-unlock version"
+        }
+    }
+}

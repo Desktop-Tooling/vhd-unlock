@@ -1,0 +1,17 @@
+# Allow-list .gitignore
+*
+!.gitignore
+!dub.sdl
+!VERSION
+!help.kdl
+!installer.kdl
+!README.md
+!CHANGELOG.adoc
+!LICENSE
+!.github/
+!.github/**
+!packaging/
+!packaging/homebrew/
+!packaging/homebrew/vhd-unlock.rb
+!source/
+!source/**
