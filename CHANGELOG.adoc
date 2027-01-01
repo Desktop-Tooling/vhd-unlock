@@ -1,6 +1,12 @@
 = Changelog
 :toc:
 
+== 2026-12-31
+
+=== Depend on dui 0.8.15 and dew 0.1.31
+
+* Bumped the DUB pins to `dui` `~>0.8.15` and `dew` `~>0.1.31`.
+
 == Unreleased
 
 == 0.1.0 (2026-12-22)
