@@ -1,6 +1,12 @@
 = Changelog
 :toc:
 
+== 2027-01-01
+
+=== Depend on DUI 0.8.20
+
+* Bumped the DUI pin to `0.8.20` so app borders stay untinted by default.
+
 == 2026-12-31
 
 === Depend on dui 0.8.15 and dew 0.1.31
