@@ -3,6 +3,10 @@
 
 == 2027-01-01
 
+=== App Updater launch gate
+
+* Uses app-essentials 0.3.2, so launch asks the suite App Updater and Check for updates talks to that service when it is running.
+
 === Depend on DUI 0.8.20
 
 * Bumped the DUI pin to `0.8.20` so app borders stay untinted by default.
